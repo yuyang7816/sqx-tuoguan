@@ -1,0 +1,1890 @@
+{
+  "title": "托管管理后台测试用例集",
+  "summary": {
+    "pageCount": 36,
+    "pageApiMapCount": 36,
+    "apiCount": 86,
+    "caseCount": 128,
+    "project": "ai-sqx-server 课后托管（tuoguan）",
+    "adminPort": 5173,
+    "apiBase": "http://localhost:8080",
+    "constraints": [
+      "真实 MySQL tuoguan + Redis",
+      "禁止 Mockito/@MockBean/H2/前端 mock",
+      "账号来自 Seed 库（admin/123456）",
+      "只修接口/页面错误，不改业务语义"
+    ],
+    "references": [
+      "docs/测试方案-100%覆盖率与E2E联调.md",
+      "scripts/test-plan-decision.json",
+      "scripts/e2e/m01-auth.js ~ m07-page-smoke.js"
+    ]
+  },
+  "pageApiMap": [
+    {
+      "pageTitle": "登录",
+      "routePath": "/login",
+      "component": "admin/src/views/LoginView.vue",
+      "apis": ["GET /captcha.jpg", "POST /sys/login", "GET /sys/menu/nav"]
+    },
+    {
+      "pageTitle": "工作台",
+      "routePath": "/dashboard",
+      "component": "admin/src/views/DashboardView.vue",
+      "apis": [
+        "GET /dashboard/summary",
+        "GET /dashboard/user-analysis",
+        "GET /dashboard/school-analysis",
+        "GET /dashboard/payment-analysis",
+        "GET /dashboard/order-growth",
+        "GET /dashboard/user-growth",
+        "GET /dashboard/operation-overview",
+        "GET /dashboard/business-overview",
+        "GET /dashboard/trend-overview",
+        "GET /dashboard/bill-status-distribution"
+      ]
+    },
+    {
+      "pageTitle": "学校管理",
+      "routePath": "/schools",
+      "eduKey": "schools",
+      "component": "admin/src/views/education/EduBusinessView.vue",
+      "apis": [
+        "POST /admin/hosting/edu/page",
+        "POST /admin/hosting/edu/save",
+        "POST /admin/hosting/edu/update",
+        "POST /admin/hosting/edu/delete",
+        "POST /admin/hosting/edu/info",
+        "POST /admin/hosting/org/grade/page",
+        "POST /admin/hosting/org/class/page",
+        "GET /admin/hosting/scope/campus/list"
+      ]
+    },
+    {
+      "pageTitle": "年级管理",
+      "routePath": "/grades",
+      "eduKey": "grades",
+      "component": "admin/src/views/education/EduBusinessView.vue",
+      "apis": [
+        "POST /admin/hosting/edu/page",
+        "POST /admin/hosting/edu/save",
+        "POST /admin/hosting/edu/update",
+        "POST /admin/hosting/edu/delete",
+        "GET /admin/hosting/org/grade/list",
+        "POST /admin/hosting/org/grade/page",
+        "POST /admin/hosting/org/grade/create",
+        "POST /admin/hosting/org/grade/update",
+        "POST /admin/hosting/org/grade/delete"
+      ]
+    },
+    {
+      "pageTitle": "班级管理",
+      "routePath": "/classes",
+      "eduKey": "classes",
+      "component": "admin/src/views/education/EduBusinessView.vue",
+      "apis": [
+        "POST /admin/hosting/edu/page",
+        "POST /admin/hosting/edu/save",
+        "POST /admin/hosting/edu/update",
+        "POST /admin/hosting/edu/delete",
+        "GET /admin/hosting/org/class/list",
+        "POST /admin/hosting/org/class/page",
+        "GET /admin/hosting/org/class/schedule",
+        "POST /admin/hosting/org/class/schedule/save"
+      ]
+    },
+    {
+      "pageTitle": "教师管理",
+      "routePath": "/teachers",
+      "eduKey": "teachers",
+      "component": "admin/src/views/education/EduBusinessView.vue",
+      "apis": [
+        "POST /admin/hosting/edu/page",
+        "POST /admin/hosting/edu/save",
+        "POST /admin/hosting/edu/update",
+        "POST /admin/hosting/edu/delete",
+        "POST /admin/hosting/account/resetPassword"
+      ]
+    },
+    {
+      "pageTitle": "学员管理",
+      "routePath": "/students",
+      "eduKey": "students",
+      "component": "admin/src/views/education/EduBusinessView.vue",
+      "apis": [
+        "POST /admin/hosting/edu/page",
+        "POST /admin/hosting/edu/save",
+        "POST /admin/hosting/edu/update",
+        "POST /admin/hosting/edu/delete",
+        "GET /student/selectStudentByParentOrUserId"
+      ]
+    },
+    {
+      "pageTitle": "家长管理",
+      "routePath": "/parents",
+      "eduKey": "parents",
+      "component": "admin/src/views/education/EduBusinessView.vue",
+      "apis": [
+        "POST /admin/hosting/edu/page",
+        "POST /admin/hosting/edu/save",
+        "POST /admin/hosting/edu/update",
+        "POST /admin/hosting/edu/delete"
+      ]
+    },
+    {
+      "pageTitle": "首次缴费录入",
+      "routePath": "/first-payment",
+      "component": "admin/src/views/education/FirstPaymentView.vue",
+      "apis": [
+        "POST /admin/hosting/edu/page?module=students",
+        "POST /admin/hosting/edu/page?module=services",
+        "POST /admin/hosting/payment/first-entry"
+      ]
+    },
+    {
+      "pageTitle": "续费账单录入",
+      "routePath": "/renew-payment",
+      "component": "admin/src/views/education/RenewPaymentView.vue",
+      "apis": [
+        "POST /admin/hosting/edu/page?module=students",
+        "POST /admin/hosting/payment/renew-entry"
+      ]
+    },
+    {
+      "pageTitle": "订单中心",
+      "routePath": "/orders",
+      "eduKey": "orders",
+      "component": "admin/src/views/education/EduBusinessView.vue",
+      "apis": ["POST /admin/hosting/edu/page", "GET /orders/selectOrdersList"]
+    },
+    {
+      "pageTitle": "财务中心",
+      "routePath": "/finance",
+      "component": "admin/src/views/finance/FinanceCenterView.vue",
+      "apis": [
+        "GET /cash/payMoney",
+        "GET /cash/selectUserRecharge",
+        "POST /cash/refundMoney",
+        "GET /cash/selectPayDetails",
+        "GET /cash/statisticsCashMoney",
+        "GET /admin/hosting/finance/payMoney",
+        "GET /admin/hosting/finance/selectUserRecharge",
+        "POST /admin/hosting/finance/refundMoney"
+      ]
+    },
+    {
+      "pageTitle": "服务合约管理",
+      "routePath": "/services",
+      "eduKey": "services",
+      "component": "admin/src/views/education/EduBusinessView.vue",
+      "apis": [
+        "POST /admin/hosting/edu/page",
+        "POST /admin/hosting/edu/save",
+        "POST /admin/hosting/edu/update",
+        "POST /admin/hosting/edu/delete"
+      ]
+    },
+    {
+      "pageTitle": "学生考勤",
+      "routePath": "/attendance",
+      "eduKey": "attendance",
+      "component": "admin/src/views/education/EduBusinessView.vue",
+      "apis": ["POST /admin/hosting/edu/page", "POST /admin/hosting/edu/info"]
+    },
+    {
+      "pageTitle": "接送记录",
+      "routePath": "/transfer-records",
+      "eduKey": "transfers",
+      "component": "admin/src/views/education/EduBusinessView.vue",
+      "apis": ["POST /admin/hosting/edu/page", "POST /admin/hosting/edu/info"]
+    },
+    {
+      "pageTitle": "请假管理",
+      "routePath": "/leaves",
+      "eduKey": "leaves",
+      "component": "admin/src/views/education/EduBusinessView.vue",
+      "apis": ["POST /admin/hosting/edu/page", "POST /admin/hosting/edu/update"]
+    },
+    {
+      "pageTitle": "作业管理",
+      "routePath": "/homework",
+      "eduKey": "homework",
+      "component": "admin/src/views/education/EduBusinessView.vue",
+      "apis": [
+        "POST /admin/hosting/edu/page",
+        "POST /admin/hosting/edu/save",
+        "POST /admin/hosting/edu/update",
+        "POST /admin/hosting/edu/delete"
+      ]
+    },
+    {
+      "pageTitle": "错题本管理",
+      "routePath": "/mistake-notebook",
+      "eduKey": "mistakes",
+      "component": "admin/src/views/education/EduBusinessView.vue",
+      "apis": [
+        "POST /admin/hosting/edu/page",
+        "POST /admin/hosting/edu/save",
+        "POST /admin/hosting/edu/update",
+        "POST /admin/hosting/edu/delete"
+      ]
+    },
+    {
+      "pageTitle": "批量录入错题",
+      "routePath": "/mistake-notebook/batch-import",
+      "component": "admin/src/views/education/BatchMistakeImportView.vue",
+      "apis": [
+        "GET /admin/hosting/org/class/list",
+        "POST /admin/hosting/edu/save?module=mistakes"
+      ]
+    },
+    {
+      "pageTitle": "配置管理",
+      "routePath": "/configs",
+      "eduKey": "configs",
+      "component": "admin/src/views/education/EduBusinessView.vue",
+      "apis": [
+        "POST /admin/hosting/edu/page",
+        "POST /admin/hosting/edu/save",
+        "POST /admin/hosting/edu/update",
+        "POST /admin/hosting/edu/delete"
+      ]
+    },
+    {
+      "pageTitle": "用户管理",
+      "routePath": "/users",
+      "component": "admin/src/views/user/UserListView.vue",
+      "apis": [
+        "GET /user/selectUserList",
+        "POST /user/insertUser",
+        "POST /user/updateUserByUserId",
+        "GET /user/updateUserStatusByUserId",
+        "POST /user/deleteUserByUserId/{userId}"
+      ]
+    },
+    {
+      "pageTitle": "用户信息",
+      "routePath": "/users/:id",
+      "component": "admin/src/views/UserDetailView.vue",
+      "apis": [
+        "GET /user/{userId}",
+        "GET /integral/details",
+        "GET /userVipDetails/selectUserVipDetailsByUserId",
+        "GET /student/selectStudentByParentOrUserId"
+      ]
+    },
+    {
+      "pageTitle": "消息中心",
+      "routePath": "/users/messages",
+      "component": "admin/src/views/user/MessageCenterView.vue",
+      "apis": [
+        "GET /message/selectMessageByType",
+        "POST /message/auditMessage",
+        "GET /cash/sendMsg"
+      ]
+    },
+    {
+      "pageTitle": "注销信息",
+      "routePath": "/users/cancellations",
+      "component": "admin/src/views/user/CancellationView.vue",
+      "apis": [
+        "GET /message/selectMessageByType?state=4",
+        "POST /user/deleteUserByUserId/{userId}"
+      ]
+    },
+    {
+      "pageTitle": "聊天记录",
+      "routePath": "/users/chats",
+      "component": "admin/src/views/user/ChatRecordView.vue",
+      "apis": [
+        "GET /admin/question/getChatList",
+        "POST /admin/question/saveChat",
+        "POST /admin/question/updateChat",
+        "POST /admin/question/deleteChat"
+      ]
+    },
+    {
+      "pageTitle": "管理员管理",
+      "routePath": "/system/admins",
+      "component": "admin/src/views/system/AdminManagerView.vue",
+      "apis": [
+        "GET /sys/user/list",
+        "GET /sys/user/info/{id}",
+        "POST /sys/user/save",
+        "POST /sys/user/update",
+        "POST /sys/user/delete",
+        "GET /sys/role/select",
+        "GET /admin/hosting/scope/campus/get",
+        "POST /admin/hosting/scope/campus/save"
+      ]
+    },
+    {
+      "pageTitle": "角色权限",
+      "routePath": "/system/roles",
+      "component": "admin/src/views/system/RoleManagerView.vue",
+      "apis": [
+        "GET /sys/role/list",
+        "GET /sys/role/info/{id}",
+        "POST /sys/role/save",
+        "POST /sys/role/update",
+        "POST /sys/role/delete"
+      ]
+    },
+    {
+      "pageTitle": "菜单权限",
+      "routePath": "/system/menus",
+      "component": "admin/src/views/system/MenuManagerView.vue",
+      "apis": [
+        "GET /sys/menu/list",
+        "GET /sys/menu/select",
+        "GET /sys/menu/info/{id}",
+        "POST /sys/menu/save",
+        "POST /sys/menu/update",
+        "POST /sys/menu/delete/{id}"
+      ]
+    },
+    {
+      "pageTitle": "系统配置",
+      "routePath": "/system/configs",
+      "component": "admin/src/views/system/SystemConfigView.vue",
+      "apis": ["GET /sys/config/list", "POST /sys/config/update", "POST /file/upload"]
+    },
+    {
+      "pageTitle": "升级配置",
+      "routePath": "/system/upgrades",
+      "component": "admin/src/views/system/UpgradeConfigView.vue",
+      "apis": ["GET /appinfo/list", "POST /appinfo/save", "GET /appinfo/delete/{id}"]
+    },
+    {
+      "pageTitle": "帮助中心",
+      "routePath": "/content/help-center",
+      "component": "admin/src/views/content/HelpCenterView.vue",
+      "apis": [
+        "POST /admin/helpCategory/page",
+        "POST /admin/helpCategory/save",
+        "POST /admin/helpCategory/update",
+        "POST /admin/helpCategory/delete",
+        "POST /admin/helpArticle/page",
+        "POST /admin/helpArticle/save",
+        "POST /admin/helpArticle/update",
+        "POST /admin/helpArticle/delete"
+      ]
+    },
+    {
+      "pageTitle": "城市管理",
+      "routePath": "/content/cities",
+      "component": "admin/src/views/content/CityManagerView.vue",
+      "apis": [
+        "GET /city/selectCityList",
+        "POST /city/insertCity",
+        "POST /city/updateCity",
+        "POST /city/deleteCity"
+      ]
+    },
+    {
+      "pageTitle": "首页装修",
+      "routePath": "/content/decorations",
+      "component": "admin/src/views/decoration/HomeDecorationView.vue",
+      "apis": [
+        "GET /banner/selectBannerPage",
+        "POST /banner/insertBanner",
+        "POST /banner/updateBannerById",
+        "GET /banner/deleteBannerById",
+        "POST /banner/updateBannerStateById"
+      ]
+    },
+    {
+      "pageTitle": "积分明细",
+      "routePath": "/users/integrals",
+      "component": "admin/src/views/user/IntegralDetailsView.vue",
+      "apis": ["GET /integral/details", "GET /integral/selectByUserId"]
+    },
+    {
+      "pageTitle": "系统字典",
+      "routePath": "/system/dicts",
+      "component": "admin/src/views/system/DictManagerView.vue",
+      "apis": ["GET /sys/dict/list", "POST /sys/dict/save", "POST /sys/dict/update", "POST /sys/dict/delete"]
+    },
+    {
+      "pageTitle": "页面不存在",
+      "routePath": "/404",
+      "component": "admin/src/views/NotFoundView.vue",
+      "apis": []
+    }
+  ],
+  "testCases": [
+    {
+      "id": "tc-001",
+      "name": "ADM-SEED 执行后 admin 可登录",
+      "type": "API",
+      "layer": "server",
+      "page": "/login",
+      "api": "POST /sys/login",
+      "steps": [
+        "执行 scripts/seed-hosting-e2e.ps1",
+        "向 sys_captcha 插入 uuid=测试UUID code=ab12",
+        "POST /sys/login username=admin password=123456 captcha=ab12"
+      ],
+      "expected": "返回 token，code=0/200",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-002",
+      "name": "验证码图片可加载",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/login",
+      "api": "GET /captcha.jpg?uuid={uuid}",
+      "steps": ["访问 /login", "观察验证码图片区域"],
+      "expected": "验证码图片正常显示，无 404/500",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-003",
+      "name": "错误验证码登录失败",
+      "type": "API",
+      "layer": "server",
+      "page": "/login",
+      "api": "POST /sys/login",
+      "steps": ["使用正确 uuid 但错误 captcha 登录"],
+      "expected": "登录失败，提示验证码错误，不返回 token",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-004",
+      "name": "登录成功跳转工作台并加载导航",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/login",
+      "api": "GET /sys/menu/nav",
+      "steps": ["admin 验证码登录", "检查跳转 /dashboard", "侧边栏菜单渲染"],
+      "expected": "进入工作台，菜单无红错，token 写入 sessionStorage",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-005",
+      "name": "M01 脚本 admin/teacher/parent 登录全绿",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/login",
+      "api": "POST /sys/login",
+      "steps": ["node scripts/e2e/m01-auth.js"],
+      "expected": "admin_login/teacher_login/parent_login 均为 ok:true",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-006",
+      "name": "工作台业务概览卡片加载",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/dashboard",
+      "api": "GET /dashboard/business-overview",
+      "steps": ["登录后访问 /dashboard", "等待 KPI 卡片渲染"],
+      "expected": "今日收入/待办/考勤率等字段有数值或 0，无接口红错",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-007",
+      "name": "工作台用户/学校/缴费分析 Tab 切换",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/dashboard",
+      "api": "GET /dashboard/user-analysis",
+      "steps": ["切换用户分析/学校分析/缴费分析 Tab", "切换时间范围预设"],
+      "expected": "各 Tab 图表与表格正常加载，无 ElMessage 错误",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-008",
+      "name": "M03 dashboard 汇总接口",
+      "type": "API",
+      "layer": "server",
+      "page": "/dashboard",
+      "api": "GET /admin/hosting/dashboard/summary",
+      "steps": ["admin token 请求 summary/operation-overview/business-overview"],
+      "expected": "HTTP 200，业务 code 成功，返回汇总结构",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-009",
+      "name": "AdminHostingDashboardServiceImpl 真实库 IT",
+      "type": "API",
+      "layer": "server",
+      "page": "/dashboard",
+      "api": "GET /admin/hosting/dashboard/*",
+      "steps": ["运行 AdminHostingDashboardServiceImpl 集成测试"],
+      "expected": "summary/operation/business overview 分支覆盖，JaCoCo 计入 hosting",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-010",
+      "name": "M02 组织 API 年级班级列表分页",
+      "type": "API",
+      "layer": "server",
+      "page": "/grades",
+      "api": "GET /admin/hosting/org/grade/list",
+      "steps": ["node scripts/e2e/m02-org.js"],
+      "expected": "grade/list、class/list、grade/page、class/page 全绿",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-011",
+      "name": "学校列表分页查询",
+      "type": "API",
+      "layer": "server",
+      "page": "/schools",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["POST body: {module:schools,page:1,limit:10}"],
+      "expected": "返回 list+total，数据来自 tuoguan 真实库",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-012",
+      "name": "新增学校写路径",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/schools",
+      "api": "POST /admin/hosting/edu/save",
+      "steps": ["打开学校管理", "点击新增", "填写学校名称/地址/状态", "提交"],
+      "expected": "列表出现新学校，库 hosting_institution 有对应记录",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-013",
+      "name": "编辑/删除学校",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/schools",
+      "api": "POST /admin/hosting/edu/update",
+      "steps": ["编辑 Seed 学校名称", "保存", "删除测试学校（若允许）"],
+      "expected": "update 后列表刷新一致；delete 后库记录状态/删除符合业务",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-014",
+      "name": "学校弹窗-年级管理嵌套 CRUD",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/schools",
+      "api": "POST /admin/hosting/org/grade/create",
+      "steps": ["学校行点击年级管理", "新增年级", "编辑排序/状态"],
+      "expected": "年级弹窗列表与 org/grade API 一致",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-015",
+      "name": "年级页独立路由列表",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/grades",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["访问 /grades", "筛选年级名称"],
+      "expected": "表格加载无红错，分页正常",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-016",
+      "name": "班级页列表与课表",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/classes",
+      "api": "GET /admin/hosting/org/class/schedule",
+      "steps": ["访问 /classes", "查看班级课表（若有入口）"],
+      "expected": "班级分页正常；课表接口可调用",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-017",
+      "name": "AdminHostingOrgServiceImpl 年级写路径 IT",
+      "type": "API",
+      "layer": "server",
+      "page": "/grades",
+      "api": "POST /admin/hosting/org/grade/create",
+      "steps": ["IT: create→update→delete 年级"],
+      "expected": "真实库年级记录生命周期正确，无 mock",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-018",
+      "name": "校区权限 scope campus CRUD",
+      "type": "API",
+      "layer": "server",
+      "page": "/system/admins",
+      "api": "POST /admin/hosting/scope/campus/create",
+      "steps": ["创建校区→更新→查询 list→删除"],
+      "expected": "AdminHostingScopeServiceImpl 写路径覆盖",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-019",
+      "name": "M03 edu/page 核心 module 分页",
+      "type": "API",
+      "layer": "server",
+      "page": "/teachers",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["module=schools/teachers/students/parents/classes/grades 各请求一次"],
+      "expected": "m03-admin-edu.js 全绿",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-020",
+      "name": "教师列表查询与筛选",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/teachers",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["访问 /teachers", "按手机号/姓名筛选"],
+      "expected": "列表来自真实库，筛选生效",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-021",
+      "name": "新增教师写路径",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/teachers",
+      "api": "POST /admin/hosting/edu/save",
+      "steps": ["新增教师", "绑定学校/手机号/工号", "提交"],
+      "expected": "库有教师记录，老师端 13900000001 类账号可关联（若绑定）",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-022",
+      "name": "教师重置密码",
+      "type": "API",
+      "layer": "server",
+      "page": "/teachers",
+      "api": "POST /admin/hosting/account/resetPassword",
+      "steps": ["对 Seed 老师手机号调用 resetPassword"],
+      "expected": "密码重置成功，老师可密码登录",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-023",
+      "name": "学员列表与分班信息",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/students",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["访问 /students", "查看班级/家长手机号列"],
+      "expected": "学员与 Seed 数据一致，无 mock 行",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-024",
+      "name": "新增学员写路径 J3",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/students",
+      "api": "POST /admin/hosting/edu/save",
+      "steps": ["新增学员", "选择班级/填写家长信息", "提交"],
+      "expected": "学员入库，首缴页可选该学员",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-025",
+      "name": "家长列表与家长-学员关联",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/parents",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["访问 /parents", "查看孩子数量/手机号"],
+      "expected": "家长列表正常，关联学员数正确",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-026",
+      "name": "AdminHostingEduServiceImpl 老师学员家长 CRUD IT",
+      "type": "API",
+      "layer": "server",
+      "page": "/students",
+      "api": "POST /admin/hosting/edu/save",
+      "steps": ["IT: teachers/students/parents save→update→delete"],
+      "expected": "真实库 CRUD 全路径覆盖，禁止 @MockBean",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-027",
+      "name": "服务合约列表与新增",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/services",
+      "api": "POST /admin/hosting/edu/save",
+      "steps": ["访问 /services", "新增套餐（名称/价格/天数）"],
+      "expected": "合约列表刷新，首缴可选该套餐",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-028",
+      "name": "首次缴费页学员/套餐下拉加载",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/first-payment",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["访问 /first-payment", "打开学员/套餐下拉"],
+      "expected": "选项来自 edu/page students/services，无红错",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-029",
+      "name": "首次缴费录入写路径 J4",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/first-payment",
+      "api": "POST /admin/hosting/payment/first-entry",
+      "steps": ["选择学员与套餐", "填写金额/服务期/线下支付渠道", "提交"],
+      "expected": "账单/订单入库，actualAmount 计算正确，库与页面一致",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-030",
+      "name": "AdminFirstPaymentServiceImpl 真实库 IT",
+      "type": "API",
+      "layer": "server",
+      "page": "/first-payment",
+      "api": "POST /admin/hosting/payment/first-entry",
+      "steps": ["IT: 首缴录入完整 Bo 校验"],
+      "expected": "生成账单与合约记录，UT-ADMIN-PAY 验收",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-031",
+      "name": "续费账单录入写路径",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/renew-payment",
+      "api": "POST /admin/hosting/payment/renew-entry",
+      "steps": ["选择已有合约学员", "填写续费金额与周期", "提交"],
+      "expected": "续费账单入库，待缴/已缴状态正确",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-032",
+      "name": "AdminRenewPaymentServiceImpl 真实库 IT",
+      "type": "API",
+      "layer": "server",
+      "page": "/renew-payment",
+      "api": "POST /admin/hosting/payment/renew-entry",
+      "steps": ["IT: 续费录入分支覆盖"],
+      "expected": "续费写路径 JaCoCo 覆盖",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-033",
+      "name": "订单中心列表与筛选",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/orders",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["访问 /orders", "按订单号/状态筛选"],
+      "expected": "订单来自真实支付/录入记录",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-034",
+      "name": "财务中心-支付统计 Tab",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/finance",
+      "api": "GET /cash/payMoney",
+      "steps": ["访问 /finance", "查看支付统计", "切换统计维度"],
+      "expected": "统计数据加载，图表/数字无红错",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-035",
+      "name": "财务中心-充值记录与退款",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/finance",
+      "api": "POST /cash/refundMoney",
+      "steps": ["充值记录 Tab", "对测试充值发起退款（若有权限）"],
+      "expected": "列表分页正常；退款后状态与库一致",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-036",
+      "name": "AdminHostingFinanceServiceImpl 查询导出 IT",
+      "type": "API",
+      "layer": "server",
+      "page": "/finance",
+      "api": "GET /admin/hosting/finance/selectUserRecharge",
+      "steps": ["IT: payMoney/selectUserRecharge/refundMoney 分支"],
+      "expected": "财务查询与退款路径真实库覆盖",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-037",
+      "name": "学生考勤列表按日期筛选",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/attendance",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["访问 /attendance", "选择日期范围查询"],
+      "expected": "考勤明细与 Seed/老师打卡数据一致",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-038",
+      "name": "接送记录列表",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/transfer-records",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["访问 /transfer-records", "查看接送状态"],
+      "expected": "记录列表无红错",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-039",
+      "name": "请假管理列表与审批状态",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/leaves",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["访问 /leaves", "筛选待审批/已通过"],
+      "expected": "请假记录与家长/老师端提交一致",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-040",
+      "name": "作业管理 CRUD",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/homework",
+      "api": "POST /admin/hosting/edu/save",
+      "steps": ["新增作业", "查看已提交/未提交学员子表"],
+      "expected": "作业入库，子模块 page 正常",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-041",
+      "name": "错题本列表与编辑",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/mistake-notebook",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["访问 /mistake-notebook", "查看错题统计"],
+      "expected": "错题列表加载正常",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-042",
+      "name": "批量录入错题写路径",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/mistake-notebook/batch-import",
+      "api": "POST /admin/hosting/edu/save",
+      "steps": ["选择班级", "填写批量文本或手动行", "提交"],
+      "expected": "错题批量入库，返回成功提示",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-043",
+      "name": "配置管理 CRUD",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/configs",
+      "api": "POST /admin/hosting/edu/save",
+      "steps": ["访问 /configs", "新增/编辑托管业务配置项"],
+      "expected": "配置项保存后列表刷新",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-044",
+      "name": "用户管理列表分页",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/users",
+      "api": "GET /user/selectUserList",
+      "steps": ["访问 /users", "按昵称/手机号搜索"],
+      "expected": "用户来自真实库，分页正常",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-045",
+      "name": "用户详情页多 Tab 数据",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/users/:id",
+      "api": "GET /user/{userId}",
+      "steps": ["从用户列表进入详情", "切换积分/VIP/订单等 Tab"],
+      "expected": "各 Tab 接口无红错",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-046",
+      "name": "消息中心列表与审核",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/users/messages",
+      "api": "POST /message/auditMessage",
+      "steps": ["访问消息中心", "筛选类型", "审核一条消息"],
+      "expected": "审核后状态更新，库 message 表一致",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-047",
+      "name": "注销信息列表与确认注销",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/users/cancellations",
+      "api": "GET /message/selectMessageByType",
+      "steps": ["访问 /users/cancellations", "查看待注销", "执行注销（测试账号）"],
+      "expected": "state=4 消息列表；注销后用户状态变更",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-048",
+      "name": "聊天记录 CRUD",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/users/chats",
+      "api": "GET /admin/question/getChatList",
+      "steps": ["访问聊天记录", "新增/编辑/删除一条记录"],
+      "expected": "列表刷新，compat question API 正常",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-049",
+      "name": "管理员列表与新增",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/system/admins",
+      "api": "POST /sys/user/save",
+      "steps": ["访问管理员管理", "新增管理员并分配角色/校区"],
+      "expected": "sys_user 入库，校区 scope 保存成功",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-050",
+      "name": "角色权限 CRUD",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/system/roles",
+      "api": "POST /sys/role/save",
+      "steps": ["新增角色", "配置菜单权限", "保存"],
+      "expected": "角色与菜单关联入库",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-051",
+      "name": "菜单权限树形 CRUD",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/system/menus",
+      "api": "GET /sys/menu/list",
+      "steps": ["访问菜单管理", "展开树", "新增子菜单"],
+      "expected": "菜单树加载，save/update 成功",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-052",
+      "name": "系统配置分组编辑",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/system/configs",
+      "api": "GET /sys/config/list",
+      "steps": ["访问系统配置", "修改一项 paramValue", "保存"],
+      "expected": "配置更新成功，重启后仍有效（若持久化）",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-053",
+      "name": "帮助中心分类与文章 CRUD",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/content/help-center",
+      "api": "POST /admin/helpArticle/save",
+      "steps": ["新增分类", "新增文章", "富文本上传图片"],
+      "expected": "家长/老师端帮助可见（若同步）",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-054",
+      "name": "城市管理 CRUD",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/content/cities",
+      "api": "POST /city/insertCity",
+      "steps": ["新增城市", "编辑", "删除测试城市"],
+      "expected": "AdminCityCompatController 写路径正常",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-055",
+      "name": "首页装修 Banner CRUD",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/content/decorations",
+      "api": "POST /banner/insertBanner",
+      "steps": ["新增 Banner", "上下架", "删除"],
+      "expected": "banner 表与列表一致",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-056",
+      "name": "M07 核心路由 H5 可达冒烟",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/dashboard",
+      "api": "GET http://127.0.0.1:5173/dashboard",
+      "steps": ["node scripts/e2e/m07-page-smoke.js"],
+      "expected": "login/dashboard/schools/teachers/students/parents/homework/attendance/finance HTTP 2xx",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-057",
+      "name": "M07-EXT 缴费/请假/错题/系统路由扩展冒烟",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/first-payment",
+      "api": "GET http://127.0.0.1:5173/first-payment",
+      "steps": [
+        "扩展 m07 覆盖 /first-payment /renew-payment /leaves /mistake-notebook /system/admins /system/roles"
+      ],
+      "expected": "各路由 SPA 返回 200，登录后 API 无红错",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-058",
+      "name": "ADM-WRITE-E2E 建班建学员首缴主链路",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/classes",
+      "api": "POST /admin/hosting/payment/first-entry",
+      "steps": [
+        "API/脚本：建班→建学员→首缴",
+        "断言库内 class/student/bill 一致"
+      ],
+      "expected": "J2~J5 主链路可脚本断言，缺陷记入问题清单",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-059",
+      "name": "ADM-NOMOCK 校验无 mock",
+      "type": "API",
+      "layer": "server",
+      "page": null,
+      "api": null,
+      "steps": ["node scripts/verify-no-mock.js"],
+      "expected": "扫描通过，无 Mockito/@MockBean/H2/前端 mock 违规",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-060",
+      "name": "未登录访问受保护路由跳转登录",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/dashboard",
+      "api": null,
+      "steps": ["清除 sessionStorage", "直接访问 /dashboard"],
+      "expected": "重定向 /login?redirect=...",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-061",
+      "name": "Token 失效 401 处理",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/dashboard",
+      "api": "GET /dashboard/summary",
+      "steps": ["使用过期 token 请求接口"],
+      "expected": "提示登录失效并跳转 /login",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-062",
+      "name": "学校地址地图选点",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/schools",
+      "api": "GET /map/reverse-geocode",
+      "steps": ["新增学校", "使用地图选点组件"],
+      "expected": "地址回填，map API 正常（若配置 Key）",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-063",
+      "name": "AdminHostingCompatServiceImpl legacy 写路径",
+      "type": "API",
+      "layer": "server",
+      "page": "/users",
+      "api": "POST /user/updateUserByUserId",
+      "steps": ["IT: compat user/message/banner 写路径"],
+      "expected": "UT-ADMIN-COMPAT 验收，真实库",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-064",
+      "name": "Sys 登录验证码 IT",
+      "type": "API",
+      "layer": "server",
+      "page": "/login",
+      "api": "POST /sys/login",
+      "steps": ["UT-ADMIN-AUTH: sys_captcha 校验 + 登录"],
+      "expected": "验证码过期/错误/正确分支覆盖",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-065",
+      "name": "logout 清除会话",
+      "type": "API",
+      "layer": "server",
+      "page": "/login",
+      "api": "POST /sys/logout",
+      "steps": ["登录后 POST /sys/logout", "再访问需鉴权接口"],
+      "expected": "登出成功，后续请求 401",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-066",
+      "name": "权限菜单 nav 与路由 guard",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/users",
+      "api": "GET /sys/menu/nav",
+      "steps": ["低权限账号登录", "尝试访问 /system/admins"],
+      "expected": "无权限菜单隐藏或访问拦截",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-067",
+      "name": "edu/page module=attendance 分页",
+      "type": "API",
+      "layer": "server",
+      "page": "/attendance",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["POST module=attendance page=1 limit=10"],
+      "expected": "返回考勤分页结构",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-068",
+      "name": "edu/page module=leaves 分页",
+      "type": "API",
+      "layer": "server",
+      "page": "/leaves",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["POST module=leaves"],
+      "expected": "返回请假列表",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-069",
+      "name": "edu/page module=homework 分页",
+      "type": "API",
+      "layer": "server",
+      "page": "/homework",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["POST module=homework"],
+      "expected": "返回作业列表",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-070",
+      "name": "edu/page module=mistakes 分页",
+      "type": "API",
+      "layer": "server",
+      "page": "/mistake-notebook",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["POST module=mistakes"],
+      "expected": "返回错题列表",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-071",
+      "name": "edu/page module=transfers 分页",
+      "type": "API",
+      "layer": "server",
+      "page": "/transfer-records",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["POST module=transfers"],
+      "expected": "返回接送记录",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-072",
+      "name": "edu/page module=orders 分页",
+      "type": "API",
+      "layer": "server",
+      "page": "/orders",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["POST module=orders"],
+      "expected": "返回订单分页",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-073",
+      "name": "edu/page module=services 分页",
+      "type": "API",
+      "layer": "server",
+      "page": "/services",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["POST module=services"],
+      "expected": "返回服务合约",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-074",
+      "name": "edu/page module=configs 分页",
+      "type": "API",
+      "layer": "server",
+      "page": "/configs",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["POST module=configs"],
+      "expected": "返回配置项",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-075",
+      "name": "edu/info 详情查询",
+      "type": "API",
+      "layer": "server",
+      "page": "/students",
+      "api": "POST /admin/hosting/edu/info",
+      "steps": ["取 list 首条 id", "POST info module=students id"],
+      "expected": "返回单条详情与 list 一致",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-076",
+      "name": "edu/delete 软删或硬删",
+      "type": "API",
+      "layer": "server",
+      "page": "/students",
+      "api": "POST /admin/hosting/edu/delete",
+      "steps": ["创建测试学员", "delete", "page 不再出现"],
+      "expected": "删除语义与库一致，可回滚测试数据",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-077",
+      "name": "class/schedule 课表读写",
+      "type": "API",
+      "layer": "server",
+      "page": "/classes",
+      "api": "POST /admin/hosting/org/class/schedule/save",
+      "steps": ["GET schedule", "POST save 课表 JSON"],
+      "expected": "课表保存后可再次 GET 一致",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-078",
+      "name": "dashboard 趋势与账单分布",
+      "type": "API",
+      "layer": "server",
+      "page": "/dashboard",
+      "api": "GET /dashboard/trend-overview",
+      "steps": ["请求 trend-overview、bill-status-distribution"],
+      "expected": "图表数据接口 200",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-079",
+      "name": "财务提现列表与导出",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/finance",
+      "api": "GET /cash/selectPayDetails",
+      "steps": ["提现 Tab", "筛选", "导出 Excel"],
+      "expected": "列表与 blob 导出无错误",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-080",
+      "name": "升级配置 appinfo CRUD",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/system/upgrades",
+      "api": "POST /appinfo/save",
+      "steps": ["访问升级配置", "新增版本记录"],
+      "expected": "appinfo 列表更新",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-081",
+      "name": "全页面无接口红错巡检",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/*",
+      "api": null,
+      "steps": [
+        "登录 admin",
+        "依次访问 pageApiMap 全部 routePath",
+        "DevTools 检查 Network 4xx/5xx 与 ElMessage.error"
+      ],
+      "expected": "核心教务/缴费/系统路由无红错（Phase 2 验收）",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-082",
+      "name": "JaCoCo hosting admin 包 LINE 提升",
+      "type": "API",
+      "layer": "server",
+      "page": null,
+      "api": null,
+      "steps": ["mvn -pl sqx-application -am verify", "查看 jacoco-hosting-summary.json"],
+      "expected": "Admin*ServiceImpl 关键写路径有 IT，LINE 趋近 100%",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-083",
+      "name": "hosting LINE 100% 门禁",
+      "type": "API",
+      "layer": "server",
+      "page": null,
+      "api": null,
+      "steps": ["JaCoCo includes com/sqx/app/hosting/**"],
+      "expected": "Phase 4 验收：hosting 包行覆盖 100%",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-084",
+      "name": "跨端闭环-请假管理端可见",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/leaves",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["家长端提交请假", "管理端 /leaves 查看", "老师端审批（若适用）"],
+      "expected": "M06 闭环：三端状态一致",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-085",
+      "name": "跨端闭环-作业提交管理端可见",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/homework",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["老师布置作业", "学员提交", "管理端查看提交率"],
+      "expected": "作业完成率与 dashboard 指标一致",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-086",
+      "name": "跨端闭环-缴费账单家长端可见",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/first-payment",
+      "api": "POST /admin/hosting/payment/first-entry",
+      "steps": ["管理端首缴", "家长端缴费页查看账单"],
+      "expected": "账单金额/状态一致，不伪造第三方支付",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-087",
+      "name": "用户启用/禁用",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/users",
+      "api": "GET /user/updateUserStatusByUserId",
+      "steps": ["列表切换用户状态"],
+      "expected": "状态变更入库，禁用后无法登录（若适用）",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-088",
+      "name": "发送系统消息",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/users/messages",
+      "api": "GET /cash/sendMsg",
+      "steps": ["消息中心发送通知"],
+      "expected": "目标用户收到消息记录",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-089",
+      "name": "管理员校区数据范围",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/system/admins",
+      "api": "POST /admin/hosting/scope/campus/save",
+      "steps": ["限制管理员仅某校区", "登录该账号查看学校列表"],
+      "expected": "scope 过滤生效，UT-ADMIN-SCOPE 覆盖",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-090",
+      "name": "404 页面",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/404",
+      "api": null,
+      "steps": ["访问不存在路由"],
+      "expected": "展示 NotFoundView，可返回首页",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-091",
+      "name": "EduBusinessView 统一分页参数",
+      "type": "API",
+      "layer": "server",
+      "page": "/schools",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["验证 page/limit/筛选字段/startTime/endTime 传递"],
+      "expected": "后端 AdminEduPageBo 正确解析",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-092",
+      "name": "EduBusinessView 子模块 childModule",
+      "type": "API",
+      "layer": "server",
+      "page": "/schools",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["schools 行打开年级管理", "请求带 childModule=grades parentId"],
+      "expected": "返回该校下年级子集",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-093",
+      "name": "首缴表单金额联动",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/first-payment",
+      "api": null,
+      "steps": ["修改 amount/discountAmount", "观察 actualAmount"],
+      "expected": "actualAmount=max(amount-discount,0) 保留两位",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-094",
+      "name": "续费页学员合约加载",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/renew-payment",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["选择学员", "加载待续费合约"],
+      "expected": "合约信息来自真实库",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-095",
+      "name": "订单 compat selectOrdersList",
+      "type": "API",
+      "layer": "server",
+      "page": "/orders",
+      "api": "GET /orders/selectOrdersList",
+      "steps": ["带 token 请求 compat 订单列表"],
+      "expected": "与 edu/page orders 数据一致或互补",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-096",
+      "name": "comment compat 用户评论",
+      "type": "API",
+      "layer": "server",
+      "page": "/users/:id",
+      "api": "GET /comment/selectCommentPage",
+      "steps": ["用户详情评论 Tab IT"],
+      "expected": "评论分页正常",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-097",
+      "name": "integral compat 积分明细",
+      "type": "API",
+      "layer": "server",
+      "page": "/users/integrals",
+      "api": "GET /integral/details",
+      "steps": ["请求积分明细"],
+      "expected": "返回真实积分流水",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-098",
+      "name": "file/upload 图片上传",
+      "type": "API",
+      "layer": "server",
+      "page": "/schools",
+      "api": "POST /file/upload",
+      "steps": ["上传学校图片/帮助中心图片"],
+      "expected": "返回可访问 URL，表单可保存",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-099",
+      "name": "run-all E2E 编排",
+      "type": "E2E",
+      "layer": "admin",
+      "page": null,
+      "api": null,
+      "steps": ["node scripts/e2e/run-all.js"],
+      "expected": "M01~M07 报告全绿归档 docs/test-reports/",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-100",
+      "name": "测试报告归档 ADM-ARCHIVE",
+      "type": "API",
+      "layer": "server",
+      "page": null,
+      "api": null,
+      "steps": ["汇总 E2E JSON + JaCoCo 至 docs/test-reports/", "更新测试计划执行进度"],
+      "expected": "Phase 5 结项文档化完成率",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-101",
+      "name": "并发分页稳定性",
+      "type": "API",
+      "layer": "server",
+      "page": "/students",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["连续 10 次 page 请求不同 page 号"],
+      "expected": "无 500，total 稳定",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-102",
+      "name": "必填校验-首缴未选学员",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/first-payment",
+      "api": null,
+      "steps": ["不选学员直接提交"],
+      "expected": "前端表单校验拦截，不发起错误请求",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-103",
+      "name": "必填校验-edu save 缺字段",
+      "type": "API",
+      "layer": "server",
+      "page": "/schools",
+      "api": "POST /admin/hosting/edu/save",
+      "steps": ["save 空 schoolName"],
+      "expected": "返回业务错误码与明确 msg",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-104",
+      "name": "SQL 注入防护-筛选参数",
+      "type": "API",
+      "layer": "server",
+      "page": "/schools",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["keyword 传入特殊字符"],
+      "expected": "无 SQL 异常，安全返回空或过滤结果",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-105",
+      "name": "XSS 防护-帮助文章标题",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/content/help-center",
+      "api": "POST /admin/helpArticle/save",
+      "steps": ["标题含 script 标签保存并展示"],
+      "expected": "页面转义，不执行脚本",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-106",
+      "name": "主题切换不影响 API",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/dashboard",
+      "api": null,
+      "steps": ["切换明暗主题", "刷新 dashboard"],
+      "expected": "仅 UI 变化，数据请求正常",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-107",
+      "name": "分页组件边界",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/users",
+      "api": "GET /user/selectUserList",
+      "steps": ["跳末页", "改 pageSize"],
+      "expected": "BasePagination 与后端 total 一致",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-108",
+      "name": "hosting Redis 会话/缓存",
+      "type": "API",
+      "layer": "server",
+      "page": "/login",
+      "api": "POST /sys/login",
+      "steps": ["登录后检查 Redis db5 相关 key（若文档约定）"],
+      "expected": "token/验证码过期策略符合实现",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-109",
+      "name": "AdminHostingEduController 权限注解",
+      "type": "API",
+      "layer": "server",
+      "page": "/students",
+      "api": "POST /admin/hosting/edu/save",
+      "steps": ["无 token 调用 edu/save"],
+      "expected": "401/403，不写入库",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-110",
+      "name": "Compat dashboard 与 hosting dashboard 一致性",
+      "type": "API",
+      "layer": "server",
+      "page": "/dashboard",
+      "api": "GET /dashboard/summary",
+      "steps": ["对比 /dashboard/summary 与 /admin/hosting/dashboard/summary"],
+      "expected": "托管场景下数据一致或兼容层正确代理",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-111",
+      "name": "学校嵌套-服务合约 filterBySchool",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/schools",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["学校行打开服务合约弹窗"],
+      "expected": "仅显示该校合约",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-112",
+      "name": "学校嵌套-订单管理",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/schools",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["学校行打开订单管理", "按订单号筛选"],
+      "expected": "订单 scoped 到 schoolId",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-113",
+      "name": "作业嵌套-已提交/未提交学员",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/homework",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["作业行打开已提交/未提交子表"],
+      "expected": "childModule=submitted/pending 分页正常",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-114",
+      "name": "错题嵌套-学员列表",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/mistake-notebook",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["错题行展开学员错题明细"],
+      "expected": "mistakeId 关联正确",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-115",
+      "name": "家长行-孩子列表",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/parents",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["家长行打开孩子列表 childModule=children"],
+      "expected": "显示关联学员",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-116",
+      "name": "教师行-任课班级",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/teachers",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["教师行打开任课班级"],
+      "expected": "classes 子模块 filtered by teacher",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-117",
+      "name": "班级行-在托学生",
+      "type": "UI",
+      "layer": "admin",
+      "page": "/classes",
+      "api": "POST /admin/hosting/edu/page",
+      "steps": ["班级行打开在托学生"],
+      "expected": "students 子集正确",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-118",
+      "name": "invite 二维码 compat",
+      "type": "API",
+      "layer": "server",
+      "page": "/users",
+      "api": "GET /app/invite/mpCreateQr",
+      "steps": ["用户详情生成邀请码二维码"],
+      "expected": "返回二维码图片或 URL",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-119",
+      "name": "tearoom compat 列表（若 UI 暴露）",
+      "type": "API",
+      "layer": "server",
+      "page": null,
+      "api": "GET /tearoom/selectTearoomList",
+      "steps": ["compat IT 覆盖"],
+      "expected": "接口 200，非托管 UI 可不测",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-120",
+      "name": "vip compat 列表",
+      "type": "API",
+      "layer": "server",
+      "page": "/users/:id",
+      "api": "GET /vip/selectVipList",
+      "steps": ["用户 VIP 相关 compat 查询"],
+      "expected": "VIP 列表可加载",
+      "priority": "P2"
+    },
+    {
+      "id": "tc-121",
+      "name": "cash payMoney hosting finance 双路径",
+      "type": "API",
+      "layer": "server",
+      "page": "/finance",
+      "api": "GET /admin/hosting/finance/payMoney",
+      "steps": ["分别请求 cash/payMoney 与 hosting/finance/payMoney"],
+      "expected": "财务统计一致",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-122",
+      "name": "问题清单登记规范",
+      "type": "E2E",
+      "layer": "admin",
+      "page": null,
+      "api": null,
+      "steps": ["失败用例记录到 docs/测试与联调问题清单.md"],
+      "expected": "含复现步骤/接口/期望/实际",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-123",
+      "name": "Phase3 写路径手测清单 J2 建班",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/classes",
+      "api": "POST /admin/hosting/edu/save",
+      "steps": ["手测：选学校/年级→新增班级→库验证"],
+      "expected": "J2 主链路通过",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-124",
+      "name": "Phase3 写路径 J3 建学员",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/students",
+      "api": "POST /admin/hosting/edu/save",
+      "steps": ["手测：新建学员并分班"],
+      "expected": "J3 主链路通过",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-125",
+      "name": "Phase3 写路径 J4/J5 首缴续费",
+      "type": "E2E",
+      "layer": "admin",
+      "page": "/first-payment",
+      "api": "POST /admin/hosting/payment/first-entry",
+      "steps": ["手测首缴→续费→订单/财务核对"],
+      "expected": "J4/J5 主链路通过",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-126",
+      "name": "hosting 包 smoke 测试类",
+      "type": "API",
+      "layer": "server",
+      "page": null,
+      "api": null,
+      "steps": ["运行 *SmokeTest.java 域对象/BO/VO"],
+      "expected": "255 smoke 用例绿",
+      "priority": "P1"
+    },
+    {
+      "id": "tc-127",
+      "name": "HostingModuleRealApiIT 端到端 API",
+      "type": "API",
+      "layer": "server",
+      "page": null,
+      "api": "POST /sys/login",
+      "steps": ["HostingModuleRealApiIT 真实 HTTP :8080"],
+      "expected": "核心 hosting API 集成绿",
+      "priority": "P0"
+    },
+    {
+      "id": "tc-128",
+      "name": "管理后台测试计划完成率文档",
+      "type": "API",
+      "layer": "server",
+      "page": null,
+      "api": null,
+      "steps": ["更新 docs/测试计划执行进度.md Phase 0~5 状态"],
+      "expected": "ADM-ARCHIVE / Phase 5 验收",
+      "priority": "P1"
+    }
+  ],
+  "businessFlows": [
+    {
+      "name": "F1-认证与基建",
+      "description": "Seed → 验证码登录 → 导航权限 → 无 mock 校验",
+      "cases": ["tc-001", "tc-004", "tc-005", "tc-059", "tc-064"]
+    },
+    {
+      "name": "F2-组织搭建（J2）",
+      "description": "学校 → 年级 → 班级 → 校区权限",
+      "cases": ["tc-011", "tc-012", "tc-014", "tc-016", "tc-017", "tc-018", "tc-123"]
+    },
+    {
+      "name": "F3-人员建档（J3）",
+      "description": "教师 / 学员 / 家长 CRUD 与关联",
+      "cases": ["tc-020", "tc-021", "tc-023", "tc-024", "tc-025", "tc-026", "tc-124"]
+    },
+    {
+      "name": "F4-缴费闭环（J4/J5）",
+      "description": "服务合约 → 首缴 → 续费 → 订单 → 财务",
+      "cases": ["tc-027", "tc-028", "tc-029", "tc-030", "tc-031", "tc-032", "tc-033", "tc-034", "tc-086", "tc-125"]
+    },
+    {
+      "name": "F5-日常教务",
+      "description": "考勤 / 接送 / 请假 / 作业 / 错题",
+      "cases": ["tc-037", "tc-038", "tc-039", "tc-040", "tc-041", "tc-042", "tc-084", "tc-085"]
+    },
+    {
+      "name": "F6-工作台洞察",
+      "description": "Dashboard 汇总与趋势分析",
+      "cases": ["tc-006", "tc-007", "tc-008", "tc-009", "tc-078", "tc-110"]
+    },
+    {
+      "name": "F7-用户与运营",
+      "description": "C 端用户 / 消息 / 注销 / 内容运营",
+      "cases": ["tc-044", "tc-046", "tc-047", "tc-053", "tc-054", "tc-055"]
+    },
+    {
+      "name": "F8-系统治理",
+      "description": "管理员 / 角色 / 菜单 / 系统配置",
+      "cases": ["tc-049", "tc-050", "tc-051", "tc-052", "tc-066", "tc-089"]
+    },
+    {
+      "name": "F9-E2E 冒烟与结项",
+      "description": "M07 路由冒烟 + run-all + 报告归档",
+      "cases": ["tc-056", "tc-057", "tc-081", "tc-099", "tc-100", "tc-128"]
+    },
+    {
+      "name": "F10-后端覆盖率冲刺",
+      "description": "Admin*ServiceImpl 真实库 IT + JaCoCo 100%",
+      "cases": ["tc-009", "tc-017", "tc-026", "tc-030", "tc-032", "tc-036", "tc-063", "tc-082", "tc-083", "tc-127"]
+    }
+  ]
+}

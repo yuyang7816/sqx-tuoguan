@@ -1,0 +1,10 @@
+{
+  "permission": {
+    "edit": {
+      "*": "allow"
+    },
+    "external_directory": {
+      "/Users/lianghulin/Documents/HBuilderProjects/*": "allow"
+    }
+  }
+}
